@@ -28,6 +28,13 @@ const products = [
     }
 ];
 
+function formatCurrency(amount) {
+    return amount.toLocaleString("en-PH", {
+        style: "currency",
+        currency: "PHP"
+    })
+}
+
 function UseState() {
     const [quantity, setQuantity] = useState(1);
     const [selectedProduct, setSelectedProduct] = useState(1);
@@ -115,7 +122,7 @@ function UseState() {
 
                 <div className="summary-row">
                     <span>Unit Price</span>
-                    <span>₱{product.price.toFixed(2)}</span>
+                    <span>{formatCurrency(product.price)}</span>
                 </div>
 
                 <div className="summary-row">
@@ -125,17 +132,17 @@ function UseState() {
 
                 <div className="summary-row">
                     <span>Subtotal</span>
-                    <span>₱{subtotal.toFixed(2)}</span>
+                    <span>{formatCurrency(subtotal)}</span>
                 </div>
 
                 <div className="summary-row">
                     <span>Delivery Fee</span>
-                    <span>₱{deliveryFee.toFixed(2)}</span>
+                    <span>{formatCurrency(deliveryFee)}</span>
                 </div>
 
                 <div className="summary-total">
                     <span>Total Amount</span>
-                    <strong>₱{total.toFixed(2)}</strong>
+                    <strong>{formatCurrency(total)}</strong>
                 </div>
 
                 <div className="order-actions">
